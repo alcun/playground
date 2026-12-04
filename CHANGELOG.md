@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Sliders work on a phone: each one is now a full finger-height strip with a bigger knob, so a touch near it drags it instead of scrolling the page.
+
 ## 26 November 2026, night
 
 ### Changed
