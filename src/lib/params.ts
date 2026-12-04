@@ -25,8 +25,14 @@ export function persist(slug: string, controls: Control[], params: Params) {
     if (v !== defaults[c.key]) changed.set(c.key, typeof v === "boolean" ? (v ? "1" : "0") : String(v));
   }
   const hash = changed.toString();
-  history.replaceState(null, "", location.pathname + location.search + (hash ? `#${hash}` : ""));
+  // Write the URL once the drag settles: Safari throws after ~100 replaceState
+  // calls in 10 seconds, and one slider drag can make that many.
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    try { history.replaceState(null, "", location.pathname + location.search + (hash ? `#${hash}` : "")); } catch {}
+  }, 250);
 }
+let hashTimer: ReturnType<typeof setTimeout> | undefined;
 
 export function randomize(controls: Control[], current: Params): Params {
   const next = { ...current };

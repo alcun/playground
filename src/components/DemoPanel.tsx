@@ -39,8 +39,8 @@ export default function DemoPanel({ slug, stageId }: { slug: string; stageId: st
 
   const set = (next: Params) => {
     setParams(next);
-    persist(slug, demo.controls, next);
     instance.current?.update(next);
+    persist(slug, demo.controls, next);
   };
   const change = (key: string, v: Params[string]) => set({ ...params, [key]: v });
 

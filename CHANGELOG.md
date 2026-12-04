@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Sliders work on a phone: each one is now a full finger-height strip with a bigger knob, and dragging one no longer gets taken over by iPhone Safari scrolling the controls panel.
+- Sliders work on a phone: each one is now a full finger-height strip with a bigger knob, and dragging one no longer gets taken over by iPhone Safari scrolling the controls panel. On iPhone they also stopped moving the toy after a few drags, because the page address was rewritten on every step and Safari refuses that after about a hundred; the address now updates once you let go.
 
 ## 26 November 2026, night
 
