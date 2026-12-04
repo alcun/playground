@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Sliders work on a phone: each one is now a full finger-height strip with a bigger knob, so a touch near it drags it instead of scrolling the page.
+- Sliders work on a phone: each one is now a full finger-height strip with a bigger knob, and dragging one no longer gets taken over by iPhone Safari scrolling the controls panel.
 
 ## 26 November 2026, night
 

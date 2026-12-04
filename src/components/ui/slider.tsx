@@ -10,6 +10,15 @@ function Slider({
   max = 100,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root>) {
+  // iOS Safari starts a native scroll inside the panel's overflow box despite
+  // touch-action: none, cancelling the drag. React's touch listeners are
+  // passive, so block the scroll with a native non-passive one.
+  const hold = React.useCallback((el: HTMLSpanElement | null) => {
+    if (!el) return
+    const stop = (e: TouchEvent) => e.preventDefault()
+    el.addEventListener("touchmove", stop, { passive: false })
+    return () => el.removeEventListener("touchmove", stop)
+  }, [])
   const _values = React.useMemo(
     () =>
       Array.isArray(value)
@@ -22,6 +31,7 @@ function Slider({
 
   return (
     <SliderPrimitive.Root
+      ref={hold}
       data-slot="slider"
       defaultValue={defaultValue}
       value={value}
